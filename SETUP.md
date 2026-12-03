@@ -197,4 +197,4 @@ Check each model's license before commercial use. In particular:
 - The bundled face detector `models/det_10g.onnx` comes from [insightface](https://github.com/deepinsight/insightface),
   whose pretrained models are for non-commercial research use.
 
-The Crop Studio code itself is MIT licensed (see `LICENSE`).
+The Crop Studio code itself is under the MIT licence with the Commons Clause (see `LICENSE`): free to use, including on commercial work, but not to be sold or built into a paid product.
