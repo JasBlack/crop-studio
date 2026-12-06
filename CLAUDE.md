@@ -41,6 +41,12 @@ click-to-track, Whisper captions, and LLM-suggested shorts with hook-structure e
   The case carries the family dot grid (a baked 16 px tile, `--dotgrid`, never a CSS gradient). A
   key-hint bar (`.keys`, as in Align) sits under the timeline and lists the real keydown shortcuts;
   hidden on touch phones. No numbered step badges (the tool has no easy mode).
+  **Family links** (both UIs) at the right-hand end of the header (`.jb-links`, from the shared JAS.BLACK
+  snippet): UPDATES (sign-up pop-up, POSTs to `https://jas.black/subscribe.php` with `from=crop`), SUPPORT
+  (Ko-fi), the animated eye (jas.black). They sit above the opening card (`#loader`). A crowded one-row
+  header shows the two keys as icons; below 1260 px (web) / 1120 px (desktop) the links share the title's
+  row and the other keys wrap under it. The keydown handlers ignore events from `.jb-links`. No after-export
+  "tag me" message (`jbAfterExport`) here: creative tools only.
 - `docs/` — browser-only web version (GitHub Pages, crop.jas.black): a port of
   `static/index.html` where Flask calls are replaced by Mediabunny (WebCodecs decode/encode,
   `docs/vendor/`) and MediaPipe BlazeFace. Ports of `detail_center`, `frame_center`,
