@@ -422,6 +422,41 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
     header .jb-menu-wrap { order: -1; }
     header::after { content: ''; order: -1; flex-basis: 100%; } /* line break after the eye */
   }
+  /* --- header keys, tidied (as in Fault): one height (34 px), one type (10 px mono), the label in the middle,
+     small gaps inside a group and a wider one between groups: undo/redo · project · output · open --- */
+  header { align-items: center; gap: 6px; padding: 12px 18px 10px; }
+  header .hint { margin-left: 8px; }
+  header button:not(.jb-eye-btn):not(.jb-go), header select, header a.key {
+    height: 34px; padding: 0 12px; border-radius: 9px; line-height: 1;
+    font: 500 10px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .04em; text-transform: lowercase;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; flex: none; }
+  header select { padding: 0 26px 0 12px; background-color: var(--well); box-shadow: none; }
+  header #undoBtn, header #redoBtn { width: 34px; padding: 0; font-size: 15px; }
+  header #redoBtn, header #saveState { margin-right: 10px; }
+  header #saveState:empty { display: none; }
+  header #aspectSel, header #reanalyzeBtn, header #openBtn { margin-left: 10px; }
+  header .jb-menu-wrap { margin-left: 10px; }
+  @media (max-width: 1040px) { header .jb-menu-wrap { margin-left: auto; } header #redoBtn, header #aspectSel, header #reanalyzeBtn, header #openBtn { margin: 0; } }
+  /* --- one type scale under the header too (as in Fault): keys in 10 px mono with the label in the middle,
+     small labels in 9-10 px; the old UI's 12-14 px system sizes (some set inline) are gone --- */
+  .transport button, .tl-bar button, .op-actions button, .shorts .iorow button, .kfpanel .actions button, #resultList button, #lbBar button {
+    font: 500 10px 'IBM Plex Mono', ui-monospace, monospace !important; letter-spacing: .04em; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .transport button { height: 34px; min-width: 34px; padding: 0 12px !important; }
+  .transport > span:not(.time), #zoomVal { font: 500 9px 'IBM Plex Mono', ui-monospace, monospace !important; letter-spacing: .08em; text-transform: lowercase; }
+  .tl-bar button { height: 28px; padding: 0 10px; }
+  .op-actions button { height: 34px; }
+  #opCount { height: 34px; border-radius: 9px !important; background: var(--well) !important; border-color: var(--keyline) !important;
+    font: 500 10px 'IBM Plex Mono', ui-monospace, monospace; text-align: center; }
+  .previewCard label { font: 500 9.5px/1.5 'IBM Plex Mono', ui-monospace, monospace !important; letter-spacing: .04em; color: var(--muted) !important; }
+  input[type=checkbox] { accent-color: var(--accent); }
+  .op-actions { align-items: center; }
+/* family eye key: the same tile in every tool, Growth's (40 px, the eye 29 px inside; 32 / 24 on phones) */
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn{box-sizing:border-box;width:40px;height:40px;min-width:40px;padding:0;margin:0;display:inline-grid;place-items:center;border-radius:9px;border:1px solid var(--keyline,#303135);background:var(--key,#222326);box-shadow:0 2px 0 var(--keyshadow,var(--shadow,#070708));color:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn:hover{border-color:var(--muted,#7a7b80)}
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn:active,.jb-menu-wrap>.jb-eye-btn.jb-eye-btn[aria-expanded=true]{transform:translateY(1px);background:var(--keyon,#1b1c1e);box-shadow:0 1px 0 var(--keyshadow,var(--shadow,#070708)),inset 0 1px 3px rgba(0,0,0,.45)}
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn svg{width:29px;height:29px;overflow:visible;display:block;flex:none}
+@media (max-width:600px),(hover:none) and (pointer:coarse) and (max-height:500px){.jb-menu-wrap>.jb-eye-btn.jb-eye-btn{width:32px;height:32px;min-width:32px}.jb-menu-wrap>.jb-eye-btn.jb-eye-btn svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
