@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* iPhone / iPad: no zoom-in when a text box or list is tapped (pinch-zoom still works there), so they can use the same small type as the rest */if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var vm=document.querySelector("meta[name=viewport]");if(vm&&!/maximum-scale/.test(vm.content))vm.content+=",maximum-scale=1"}</script>
 <title>Crop Studio - JAS.BLACK</title>
 <meta name="description" content="Turn horizontal video into vertical shorts, right in your browser. Auto-detects cuts and frames every scene on faces. Your video never leaves your computer.">
 <meta name="theme-color" content="#121314">
@@ -451,6 +452,31 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
   .previewCard label { font: 500 9.5px/1.5 'IBM Plex Mono', ui-monospace, monospace !important; letter-spacing: .04em; color: var(--muted) !important; }
   input[type=checkbox] { accent-color: var(--accent); }
   .op-actions { align-items: center; }
+  .segrow .times, .segrow .times span, .rrow, .rrow .rtimes, .rrow input, #resultList, .kfpanel, .tl-bar, .shorts .iorow .io,
+  #exportStatus, #opStatus, #lbLabel, #loader p, #loadStatus { font-size: 10px !important; }
+  /* phone: the header as a fixed grid, like Growth's phone bar - the title and the eye, then
+     open video · save · load · 9:16, then undo · redo · safe zones · re-analyze; all keys 34 px */
+  @media (max-width: 600px) {
+    header { display: grid; grid-template-columns: 34px 34px repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 12px 8px; }
+    header::after, header .hint, header .spacer, header #saveState, header .repo-link { display: none !important; }
+    header h1 { grid-column: 1 / 6; grid-row: 1; }
+    header .jb-menu-wrap { grid-column: 6; grid-row: 1; justify-self: end; margin: 0 !important; }
+    header #openBtn { grid-column: 1 / 4; grid-row: 2; }
+    header #saveBtn { grid-column: 4; grid-row: 2; }
+    header #loadBtn { grid-column: 5; grid-row: 2; }
+    header #aspectSel { grid-column: 6; grid-row: 2; }
+    header #undoBtn { grid-column: 1; grid-row: 3; }
+    header #redoBtn { grid-column: 2; grid-row: 3; }
+    header #safeBtn { grid-column: 3 / 5; grid-row: 3; }
+    header #reanalyzeBtn { grid-column: 5 / 7; grid-row: 3; }
+    header button:not(.jb-eye-btn):not(.jb-go), header select { width: 100%; min-width: 0; margin: 0 !important; padding: 0 6px; }
+    header select { padding: 0 20px 0 8px; background-position: right 7px center; }
+    header #undoBtn, header #redoBtn { padding: 0; }
+    header .wd { display: none; }
+    .transport > span:not(.time):not(#zoomVal), .tl-bar > span:not([style]) { display: none !important; }
+    .transport #zoomSlider { flex: 1 1 auto; width: auto !important; min-width: 0; }
+    header #openBtn { background: var(--accent); color: #0b0b0c; border-color: color-mix(in srgb, var(--accent) 80%, #000); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 55%, #000); font-weight: 600; }
+  }
 /* family eye key: the same tile in every tool, 34 px like the other top keys, the eye 25 px inside (32 / 24 on phones) */
 .jb-menu-wrap>.jb-eye-btn.jb-eye-btn{box-sizing:border-box;width:34px;height:34px;min-width:34px;padding:0;margin:0;display:inline-grid;place-items:center;border-radius:9px;border:1px solid var(--keyline,#303135);background:var(--key,#222326);box-shadow:0 2px 0 var(--keyshadow,var(--shadow,#070708));color:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
 .jb-menu-wrap>.jb-eye-btn.jb-eye-btn:hover{border-color:var(--muted,#7a7b80)}
@@ -467,8 +493,8 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
   <button id="undoBtn" title="Undo (Ctrl+Z)" disabled>&#8630;</button>
   <button id="redoBtn" title="Redo (Ctrl+Shift+Z)" disabled>&#8631;</button>
   <span id="saveState" style="color:var(--dim);font-size:12px"></span>
-  <button id="saveBtn" title="Download the project file (Ctrl+S) — edits also auto-save in this browser">Save project</button>
-  <button id="loadBtn" title="Load a .crop.json project file (also works with files from the desktop app)">Load project</button>
+  <button id="saveBtn" title="Download the project file (Ctrl+S) — edits also auto-save in this browser">Save<span class="wd"> project</span></button>
+  <button id="loadBtn" title="Load a .crop.json project file (also works with files from the desktop app)">Load<span class="wd"> project</span></button>
   <input type="file" id="projectFile" accept=".json,application/json" style="display:none">
   <select id="aspectSel" title="Output aspect">
     <option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:5">4:5</option>
