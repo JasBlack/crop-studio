@@ -43,7 +43,7 @@ click-to-track, Whisper captions, and LLM-suggested shorts with hook-structure e
   hidden on touch phones. Header keys share one size (34 px, 10 px IBM Plex Mono, label centred, as in Fault), in groups:
   undo/redo · project · output · open; the old UI's 12–14 px system type is overridden in both UIs (search "one type scale").
   No numbered step badges (the tool has no easy mode).
-  **Family eye** (both UIs): one animated JAS.BLACK eye in a header key at the right-hand end (Growth's tile: 40 px, eye 29 px; 32 / 24 on phones, the `family eye key` CSS shared by every tool) (`.jb-menu-wrap`,
+  **Family eye** (both UIs): one animated JAS.BLACK eye in a header key at the right-hand end (the family key tile: 34 px like the other header keys, eye 25 px; 32 / 24 on phones, the `family eye key` CSS shared by every tool) (`.jb-menu-wrap`,
   from the shared snippet). It opens a menu: the Updates sign-up (POSTs to `https://jas.black/subscribe.php`,
   `from=crop`), Support on Ko-fi, jas.black. It sits above the opening card (`#loader`). When the header no
   longer fits one row (below 1160 px web / 1040 px desktop) the eye stays on the title's row and the other keys
