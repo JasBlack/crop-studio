@@ -1653,7 +1653,7 @@ if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
   async function jbKit(email, source) {
     const kf = new FormData();
     kf.append('email_address', email); kf.append('fields[source]', source); kf.append('tags[]', '26946511');
-    try { const kr = await fetch('https://app.kit.com/forms/10283940/subscriptions', { method: 'POST', body: kf, headers: { Accept: 'application/json' } }); return await kr.json(); } catch { return null; }
+    try { const kr = await fetch('https://app.kit.com/forms/10283940/subscriptions', { method: 'POST', body: kf, headers: { Accept: 'application/json' } }); return await kr.json(); } catch { return { blocked: true }; }
   }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1667,6 +1667,10 @@ if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         const k = j.kit ? await jbKit(String(fd.get('email')), SLUG) : null;
+        if (k && k.blocked) {
+          const a = document.createElement('a'); a.href = 'https://jas-black.kit.com/list'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'confirm here';
+          note.textContent = 'Nearly there: your browser blocked the list service, so please '; note.append(a, '.'); note.className = 'jb-pop-note ok'; mail.value = ''; go.disabled = false; return;
+        }
         if (k && k.status === 'quarantined' && /^https:\/\/app\.kit\.com\//.test(k.url || '')) {
           const a = document.createElement('a'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'confirm you’re human';
           note.textContent = 'Nearly there: '; note.append(a, ' and you’re in.'); note.className = 'jb-pop-note ok'; mail.value = ''; go.disabled = false; return;
