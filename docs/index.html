@@ -1647,6 +1647,13 @@ if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
   // keep typing in the box from reaching the tool's keyboard shortcuts
   pop.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
   pop.addEventListener('keyup', (e) => e.stopPropagation());
+  // Kit: once jas.black has the sign-up, the browser sends it to Kit's form the way Kit's own hosted
+  // form does, which sends the double opt-in email (Kit's API adds people without it).
+  async function jbKit(email, source) {
+    const kf = new FormData();
+    kf.append('email_address', email); kf.append('fields[source]', source); kf.append('tags[]', '26946511');
+    try { const kr = await fetch('https://app.kit.com/forms/10283940/subscriptions', { method: 'POST', body: kf, headers: { Accept: 'application/json' } }); return await kr.json(); } catch { return null; }
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!mail.checkValidity() || !mail.value.trim()) { note.textContent = 'Please check your email address.'; note.className = 'jb-pop-note err'; return; }
@@ -1658,6 +1665,11 @@ if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
       const r = await fetch('https://jas.black/subscribe.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
+        const k = j.kit ? await jbKit(String(fd.get('email')), SLUG) : null;
+        if (k && k.status === 'quarantined' && /^https:\/\/app\.kit\.com\//.test(k.url || '')) {
+          const a = document.createElement('a'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'confirm you’re human';
+          note.textContent = 'Nearly there: '; note.append(a, ' and you’re in.'); note.className = 'jb-pop-note ok'; mail.value = ''; go.disabled = false; return;
+        }
         note.textContent = 'You’re in. Thanks!'; note.className = 'jb-pop-note ok'; mail.value = '';
         setTimeout(() => open(false), 2200);
       } else { note.textContent = j.error || 'That didn’t work. Please try again in a moment.'; note.className = 'jb-pop-note err'; }
