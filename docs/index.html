@@ -397,6 +397,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
 .jb-pop-note{margin:6px 10px 6px!important}
 .jb-pop-row{display:flex;gap:6px}
 .jb-pop-row input{flex:1;min-width:0;font:16px 'IBM Plex Mono',ui-monospace,monospace;color:var(--text,#e4e4e1);background:var(--well,#141517);border:1px solid var(--keyline,#303135);border-radius:6px;padding:7px 9px}
+.jb-pop-row input{text-align:center}.jb-pop-note:empty{display:none}
 .jb-pop-row input::placeholder{font-size:11px;color:var(--muted,#6f7074)}
 .jb-go{font:500 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#39ff88;color:#06140c;border:0;border-bottom:2px solid #1c9a55;border-radius:6px;padding:0 12px;cursor:pointer}
 .jb-go:disabled{opacity:.5;cursor:default}
@@ -470,7 +471,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
         <input type="email" id="jbUpdMail" name="email" placeholder="your email" autocomplete="email" maxlength="254" required aria-label="Your email">
         <button type="submit" class="jb-go" id="jbUpdGo">join</button>
       </form>
-      <p class="jb-pop-note" id="jbUpdNote">from jas.black · leave any time</p>
+      <p class="jb-pop-note" id="jbUpdNote"></p>
       <hr>
       <a class="jb-mi" role="menuitem" href="https://ko-fi.com/jasblack" target="_blank" rel="noopener"><svg class="jb-ic jb-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></svg><span>Tip on Ko-fi<small>your support helps me build the next one</small></span></a>
       <a class="jb-mi" role="menuitem" href="https://jas.black/" target="_blank" rel="noopener"><svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>jas.black<small>see what else I make</small></span></a>
