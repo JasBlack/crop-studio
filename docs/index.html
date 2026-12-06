@@ -368,17 +368,11 @@
         font: 500 8.5px/14px 'IBM Plex Mono', ui-monospace, monospace; color: var(--text); }
   @media (hover: none) and (pointer: coarse) { .keys { display: none; } }
 
-  /* --- JAS.BLACK family links: updates, support, the eye (same in every tool; no export message here) --- */
-.jb-links{display:inline-flex;align-items:center;gap:8px;flex:none}
-.jb-key{font:500 9px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text,#e4e4e1);background:var(--key,#222326);border:1px solid var(--keyline,#303135);border-bottom:2px solid var(--keyshadow,#070708);border-radius:6px;padding:5px 9px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;text-decoration:none;line-height:1}
-.jb-key:hover{border-color:var(--muted,#6f7074)}
-.jb-key:active,.jb-key[aria-expanded=true]{transform:translateY(1px);border-bottom-width:1px;margin-bottom:1px}
-.jb-key:focus-visible,.jb-eye:focus-visible{outline:2px solid #8b6cff;outline-offset:2px}
-.jb-key svg{width:11px;height:11px;flex:none}
-.jb-upd svg{color:#39ff88}
-.jb-sup svg{color:#ff5fa2}
-.jb-eye{display:inline-block;width:24px;height:24px;flex:none}
-.jb-eye svg{width:100%;height:100%;overflow:visible;display:block}
+  /* --- JAS.BLACK family eye and its menu: updates, support, jas.black (same in every tool; no export message here) --- */
+.jb-menu-wrap{position:relative;display:inline-flex;flex:none}
+.jb-eye-btn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;background:none;border:0;cursor:pointer;color:inherit}
+.jb-eye-btn svg{width:100%;height:100%;overflow:visible;display:block}
+.jb-eye-btn:focus-visible{outline:2px solid #8b6cff;outline-offset:2px;border-radius:6px}
 /* the eye: tentacles sway each on its own beat while the ring turns once every 24 s; the haze breathes */
 .jbe-arms{transform-box:view-box;transform-origin:32px 32px;animation:jbe-turn 24s linear infinite}
 .jbe-arm{transform-box:view-box;transform-origin:32px 17px;animation:jbe-sway 4.4s ease-in-out infinite}
@@ -389,41 +383,43 @@
 @keyframes jbe-sway{0%,100%{rotate:-9deg}50%{rotate:9deg}}
 @keyframes jbe-glow{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.jbe-arms,.jbe-arm,.jbe-glow{animation:none}}
-/* Updates pop-up */
-.jb-upd-wrap{position:relative;display:inline-flex}
-.jb-pop{position:absolute;top:calc(100% + 10px);right:-40px;z-index:1000;width:min(300px,calc(100vw - 32px));background:var(--panel,#18191b);border:1px solid var(--line,#26272a);border-radius:12px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:left;font-family:'IBM Plex Mono',ui-monospace,monospace}
-.jb-pop[hidden]{display:none}
-.jb-pop-h{display:block;font:800 13px 'Archivo',system-ui,sans-serif;color:var(--text,#e4e4e1);margin:0 0 4px;letter-spacing:0;text-transform:none}
-.jb-pop-p{font-size:11px;line-height:1.5;color:var(--muted,#8a8b90);margin:0 0 10px;letter-spacing:0;text-transform:none}
-.jb-pop-row{display:flex;gap:6px;margin:0}
+/* the eye's menu */
+.jb-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:1000;width:min(270px,calc(100vw - 32px));background:var(--panel,#18191b);border:1px solid var(--line,#26272a);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:left;font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0}
+.jb-menu[hidden]{display:none}
+.jb-menu hr{border:0;border-top:1px solid var(--line,#26272a);margin:4px 6px}
+.jb-mi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--text,#e4e4e1);text-decoration:none;font-size:11px;line-height:1.35;letter-spacing:.03em}
+a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
+.jb-mi small{display:block;color:var(--muted,#8a8b90);font-size:10px;letter-spacing:.02em}
+.jb-mi-h{padding-bottom:6px}
+.jb-ic{width:14px;height:14px;flex:none}
+.jb-mail{color:#39ff88}.jb-heart{color:#ff5fa2}
+.jb-pop-row{margin:0 10px!important}
+.jb-pop-note{margin:6px 10px 6px!important}
+.jb-pop-row{display:flex;gap:6px}
 .jb-pop-row input{flex:1;min-width:0;font:16px 'IBM Plex Mono',ui-monospace,monospace;color:var(--text,#e4e4e1);background:var(--well,#141517);border:1px solid var(--keyline,#303135);border-radius:6px;padding:7px 9px}
 .jb-pop-row input::placeholder{font-size:11px;color:var(--muted,#6f7074)}
 .jb-go{font:500 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#39ff88;color:#06140c;border:0;border-bottom:2px solid #1c9a55;border-radius:6px;padding:0 12px;cursor:pointer}
 .jb-go:disabled{opacity:.5;cursor:default}
-.jb-pop-note{font-size:9px;letter-spacing:.06em;color:var(--muted,#6f7074);margin:8px 0 0;text-transform:none}
+.jb-pop-note{font-size:9px;letter-spacing:.06em;color:var(--muted,#6f7074);text-transform:none}
 .jb-pop-note.ok{color:#39ff88}.jb-pop-note.err{color:#ff8a8a}
-@media (max-width:560px){.jb-t{display:none}.jb-key{padding:6px 7px}}
-  /* the family links sit inside <header>, whose key rules (header button …) would otherwise add their
-     shadow and press colours: undo those so the links look the same as in every tool */
-  header .jb-links { margin-left: auto; position: relative; z-index: 55; } /* above the opening card (#loader, 50), under the lightbox (60) */
-  header .jb-links button { box-shadow: none; transition: none; }
-  /* a crowded one-row header: the two keys go to their icons (the titles still name them), leaving
-     room for the save status */
-  @media (min-width: 1261px) and (max-width: 1400px) {
-    header .jb-t { display: none; }
-    header .jb-key { padding: 6px 7px; }
-  }
-  /* when the header no longer fits one row: the links share the title's row, at its right-hand end,
-     and the other keys wrap below (the hint, already cut to a few letters by then, goes) */
-  @media (max-width: 1260px) {
-    header { flex-wrap: wrap; row-gap: 8px; }
+  /* the eye sits in a header key, like undo / redo; above the opening card (#loader, 50), under the lightbox (60) */
+  header .jb-menu-wrap { margin-left: auto; position: relative; z-index: 55; }
+  header button.jb-eye-btn { width: auto; height: auto; padding: 3px 8px; background: var(--key); border: 1px solid var(--keyline);
+    border-radius: 9px; box-shadow: 0 2px 0 var(--keyshadow); }
+  header button.jb-eye-btn svg { width: 18px; height: 18px; }
+  /* the menu's join key is a header button too: undo the header-key shadow and press colours for it */
+  header .jb-menu button.jb-go { box-shadow: none; transition: none; }
+  header .jb-menu button.jb-go:hover:not(:disabled),
+  header .jb-menu button.jb-go:active:not(:disabled) { background: #39ff88; border-color: #1c9a55; transform: none; box-shadow: none; }
+  /* when the header no longer fits one row (it overflowed between 900 and ~1010 px before): the eye stays on the
+     title's row, at its right-hand end, and the other keys wrap below; the hint, cut to a few letters by then, goes */
+  @media (max-width: 1160px) {
+    header { flex-wrap: wrap; row-gap: 6px; }
     header .hint, header .spacer { display: none; }
-    header h1 { order: -2; }
-    header .jb-links { order: -1; flex: 1 0 calc(100% - 200px); justify-content: flex-end; }
+    header h1, header .brand-ver { order: -2; }
+    header .jb-menu-wrap { order: -1; }
+    header::after { content: ''; order: -1; flex-basis: 100%; } /* line break after the eye */
   }
-  header .jb-links button.jb-key:active:not(:disabled) { background: var(--key); box-shadow: none; }
-  header .jb-links button.jb-go:hover:not(:disabled),
-  header .jb-links button.jb-go:active:not(:disabled) { background: #39ff88; border-color: #1c9a55; transform: none; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -444,25 +440,8 @@
   <button id="reanalyzeBtn" title="Throw away edits and detect cuts + framing again">Re-analyze</button>
   <button id="openBtn">Open video</button>
   <a class="key repo-link" target="_blank" rel="noopener" title="The free desktop app adds AI outpainting, subject tracking, captions and AI shorts">Desktop app &#8599;</a>
-  <span class="jb-links">
-    <span class="jb-upd-wrap">
-      <button type="button" class="jb-key jb-upd" id="jbUpdBtn" aria-expanded="false" aria-controls="jbUpd" title="Get new tools first">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="jb-t">updates</span>
-      </button>
-      <div class="jb-pop" id="jbUpd" role="dialog" aria-label="Get new tools first" hidden>
-        <b class="jb-pop-h">New tools first</b>
-        <p class="jb-pop-p">Get an email when I release a new tool or a big update to Crop. Now and then, never spammy.</p>
-        <form class="jb-pop-row" id="jbUpdForm" novalidate>
-          <input type="email" id="jbUpdMail" name="email" placeholder="your email" autocomplete="email" maxlength="254" required aria-label="Your email">
-          <button type="submit" class="jb-go" id="jbUpdGo">join</button>
-        </form>
-        <p class="jb-pop-note" id="jbUpdNote">from jas.black · leave any time</p>
-      </div>
-    </span>
-    <a class="jb-key jb-sup" href="https://ko-fi.com/jasblack" target="_blank" rel="noopener" title="Crop is free. Tip on Ko-fi">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></svg><span class="jb-t">support</span>
-    </a>
-    <a class="jb-eye" href="https://jas.black/" target="_blank" rel="noopener" title="jas.black" aria-label="jas.black home page">
+  <span class="jb-menu-wrap">
+    <button type="button" class="jb-eye-btn" id="jbEyeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="jbMenu" title="jas.black: updates, support">
       <svg viewBox="4 4 56 56" aria-hidden="true">
         <defs>
           <linearGradient id="jbeAr" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".14" stop-color="#9a37ff"/><stop offset=".42" stop-color="#c855f5"/><stop offset=".74" stop-color="#3dfea0"/><stop offset=".95" stop-color="#74ffbb"/></linearGradient>
@@ -484,7 +463,18 @@
         <g clip-path="url(#jbeAl)"><circle cx="32" cy="32" r="5.8" fill="url(#jbeIr)"/><circle cx="32" cy="32" r="2.6" fill="#050506"/><circle cx="34.3" cy="29.8" r="1.1" fill="#fff"/></g>
         <path d="M20 32 Q32 20 44 32 Q32 44 20 32Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
       </svg>
-    </a>
+    </button>
+    <div class="jb-menu" id="jbMenu" role="menu" hidden>
+      <div class="jb-mi jb-mi-h"><svg class="jb-ic jb-mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>New tools first<small>an email now and then, never spammy</small></span></div>
+      <form class="jb-pop-row" id="jbUpdForm" novalidate>
+        <input type="email" id="jbUpdMail" name="email" placeholder="your email" autocomplete="email" maxlength="254" required aria-label="Your email">
+        <button type="submit" class="jb-go" id="jbUpdGo">join</button>
+      </form>
+      <p class="jb-pop-note" id="jbUpdNote">from jas.black · leave any time</p>
+      <hr>
+      <a class="jb-mi" role="menuitem" href="https://ko-fi.com/jasblack" target="_blank" rel="noopener"><svg class="jb-ic jb-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></svg><span>Support on Ko-fi<small>Crop is free; tips keep it so</small></span></a>
+      <a class="jb-mi" role="menuitem" href="https://jas.black/" target="_blank" rel="noopener"><svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>jas.black<small>more tools, films and art</small></span></a>
+    </div>
   </span>
 </header>
 
@@ -1307,7 +1297,7 @@ $('prevSeg').onclick = () => selectSeg(segAt(video.currentTime) - (video.current
 $('nextSeg').onclick = () => selectSeg(segAt(video.currentTime) + 1, true);
 $('cutBtn').onclick = cutAtPlayhead;
 window.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('.jb-links')) return; // the family links' sign-up pop-up and keys
+  if (e.target.closest && e.target.closest('.jb-menu-wrap')) return; // the family eye and its menu (sign-up box)
   if (e.target.tagName === 'INPUT' || !project || $('loader').style.display !== 'none') return;
   if (e.code === 'Space') { e.preventDefault(); $('playBtn').onclick(); }
   if (e.code === 'ArrowRight') e.shiftKey ? $('nextSeg').onclick() : $('stepF').onclick();
@@ -1636,21 +1626,23 @@ if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
 }
 </script>
 <script>
-/* JAS.BLACK family links: the Updates sign-up pop-up */
+/* JAS.BLACK family eye: its menu and the Updates sign-up */
 (() => {
   const SLUG = 'crop';
   const OPENED = Date.now();          // the sign-up's 3-second spam trap counts from page load
-  const btn = document.getElementById('jbUpdBtn'), pop = document.getElementById('jbUpd');
+  const btn = document.getElementById('jbEyeBtn'), pop = document.getElementById('jbMenu');
   const form = document.getElementById('jbUpdForm'), mail = document.getElementById('jbUpdMail');
   const go = document.getElementById('jbUpdGo'), note = document.getElementById('jbUpdNote');
   const NOTE = note.textContent;
   const open = (on) => {
     pop.hidden = !on; btn.setAttribute('aria-expanded', on);
-    if (on) { note.textContent = NOTE; note.className = 'jb-pop-note'; setTimeout(() => mail.focus(), 0); }
+    if (on) { note.textContent = NOTE; note.className = 'jb-pop-note'; }
   };
   btn.addEventListener('click', (e) => { e.stopPropagation(); open(pop.hidden); });
   document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) open(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); open(false); btn.focus(); } }, true);
+  // links close the menu
+  pop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => open(false)));
   // keep typing in the box from reaching the tool's keyboard shortcuts
   pop.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
   pop.addEventListener('keyup', (e) => e.stopPropagation());

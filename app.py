@@ -38,7 +38,7 @@ from crop_vertical import DEFAULT_FACE_MODEL, detail_center, load_face_detector
 import outpaint
 import tracker
 
-VERSION = "0.8.0"  # family links in the header: updates sign-up, support, the jas.black eye
+VERSION = "0.8.0"  # family eye in the header: its menu holds the updates sign-up, support, jas.black
 PORT = 5124
 
 app = Flask(__name__, static_folder="static", static_url_path="")
