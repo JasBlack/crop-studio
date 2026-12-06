@@ -27,7 +27,7 @@ You need **Python 3.10+** and **ffmpeg**.
 
 No Homebrew on Mac? Install it from [brew.sh](https://brew.sh).
 
-Then, in the `crop` folder:
+Then, in the `crop-studio` folder:
 
 ```sh
 python3 -m venv .venv
