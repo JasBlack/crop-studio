@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Click-to-track subject for Crop Studio v0.5.
+"""Click-to-track subject for Crop v0.5.
 
 User clicks a point on the subject; we produce smooth crop keyframes that keep
 it in frame for the whole segment.

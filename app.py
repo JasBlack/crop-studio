@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crop Studio — browser app for scene-split + subject-tracked 9:16 cropping.
+"""Crop — browser app for scene-split + subject-tracked 9:16 cropping.
 
 Run:  python app.py   (serves http://127.0.0.1:5123)
 
@@ -1139,5 +1139,5 @@ def api_result():
 
 
 if __name__ == "__main__":
-    print(f"Crop Studio v{VERSION} -> http://127.0.0.1:{PORT}")
+    print(f"Crop v{VERSION} -> http://127.0.0.1:{PORT}")
     app.run(host="127.0.0.1", port=PORT, threaded=True)

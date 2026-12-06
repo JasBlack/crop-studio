@@ -27,7 +27,7 @@ You need **Python 3.10+** and **ffmpeg**.
 
 No Homebrew on Mac? Install it from [brew.sh](https://brew.sh).
 
-Then, in the `crop-studio` folder:
+Then, in the `crop` folder:
 
 ```sh
 python3 -m venv .venv
@@ -147,7 +147,7 @@ plastic on painted content. Only needed if you turn it on:
 These are big downloads (tens of GB in total, most of it LTX). Download only the groups you
 need: tracking alone needs just the SAM file.
 
-### 4.4 Connect Crop Studio to ComfyUI
+### 4.4 Connect Crop to ComfyUI
 
 Start ComfyUI, note its address (usually `http://127.0.0.1:8188`), and set it in `.env`:
 
@@ -197,4 +197,4 @@ Check each model's license before commercial use. In particular:
 - The bundled face detector `models/det_10g.onnx` comes from [insightface](https://github.com/deepinsight/insightface),
   whose pretrained models are for non-commercial research use.
 
-The Crop Studio code itself is under the MIT licence with the Commons Clause (see `LICENSE`): free to use, including on commercial work, but not to be sold or built into a paid product.
+The Crop code itself is under the MIT licence with the Commons Clause (see `LICENSE`): free to use, including on commercial work, but not to be sold or built into a paid product.

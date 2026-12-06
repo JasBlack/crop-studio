@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal ComfyUI HTTP client for Crop Studio outpainting.
+"""Minimal ComfyUI HTTP client for Crop outpainting.
 
 Talks to the studio ComfyUI servers (see pipeline-test comfy-server-index skill).
 No websockets — queue via POST /prompt, poll /history/{id}, fetch via /view.

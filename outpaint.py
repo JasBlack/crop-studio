@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outpainting engine for Crop Studio v0.5.
+"""Outpainting engine for Crop v0.5.
 
 Stage 1 — Flux Fill (Server A): the visible band of a zoomed-out crop window is
 outpainted top+bottom into a 9:16 still. 4 seed variants, user picks one.

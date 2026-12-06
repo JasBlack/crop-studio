@@ -1,6 +1,6 @@
 {
-  "name": "Crop Studio - JAS.BLACK",
-  "short_name": "Crop Studio",
+  "name": "Crop - JAS.BLACK",
+  "short_name": "Crop",
   "description": "Turn horizontal video into vertical shorts, auto-framed on faces. Runs in your browser.",
   "start_url": "/",
   "display": "standalone",

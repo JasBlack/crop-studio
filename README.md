@@ -1,4 +1,4 @@
-# Crop Studio
+# Crop
 
 Turn horizontal video into vertical shorts, in your browser. Auto-detects cuts,
 auto-frames every scene on faces/subjects, and gives you per-scene crop keyframes,

@@ -1,4 +1,4 @@
-# Crop Studio
+# Crop
 
 Browser-based tool that turns horizontal video into vertical (9:16 / 1:1 / 4:5) shorts.
 It auto-detects cuts, auto-frames each cut on faces/subjects, lets you adjust crop keyframes
@@ -131,3 +131,7 @@ Known limits / unfinished:
   chosen still runs automatically (`_match_band_colors`).
 - claude CLI headless (`claude -p`, prompt on stdin) fails if its OAuth is stale; an
   interactive `claude` run refreshes it. Ollama is the zero-auth fallback.
+- **The tool is called "Crop"** (renamed from "Crop Studio", Dec 2026). The internal `cropstudio`
+  identifiers stay on purpose: the web app's localStorage key (`cropstudio:<name>:<size>`), the
+  desktop working folder `<video>.cropstudio/`, and the ComfyUI upload/output prefixes. Renaming
+  them would orphan users' saved edits and outpaint renders.

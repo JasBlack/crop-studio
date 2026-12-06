@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* iPhone / iPad: no zoom-in when a text box or list is tapped (pinch-zoom still works there), so they can use the same small type as the rest */if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var vm=document.querySelector("meta[name=viewport]");if(vm&&!/maximum-scale/.test(vm.content))vm.content+=",maximum-scale=1"}</script>
-<title>Crop Studio - JAS.BLACK</title>
+<title>Crop - JAS.BLACK</title>
 <meta name="description" content="Turn horizontal video into vertical shorts, right in your browser. Auto-detects cuts and frames every scene on faces. Your video never leaves your computer.">
 <meta name="theme-color" content="#121314">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JAS.BLACK">
-<meta property="og:title" content="Crop Studio - JAS.BLACK">
+<meta property="og:title" content="Crop - JAS.BLACK">
 <meta property="og:description" content="Auto-detects cuts and frames every scene on faces. Adjust, mark shorts, export 9:16. Free, in your browser — videos never leave your computer.">
 <meta property="og:url" content="https://crop.jas.black/">
 <meta property="og:image" content="https://crop.jas.black/og-image.png">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Crop: turn any video into vertical shorts, auto-framed on faces. A green 9:16 crop window over a wide video, above a scene timeline">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Crop Studio - JAS.BLACK">
+<meta name="twitter:title" content="Crop - JAS.BLACK">
 <meta name="twitter:description" content="Auto-detects cuts and frames every scene on faces. Free, in your browser — videos never leave your computer.">
 <meta name="twitter:image" content="https://crop.jas.black/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -487,7 +487,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
 </head>
 <body>
 <header>
-  <h1>CROP STUDIO</h1>
+  <h1>CROP</h1>
   <span class="hint">position the crop &middot; segments come from detected cuts &middot; runs in your browser</span>
   <span class="spacer"></span>
   <button id="undoBtn" title="Undo (Ctrl+Z)" disabled>&#8630;</button>
@@ -626,7 +626,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
 
 <div id="loader">
   <div class="box">
-    <h2>CROP STUDIO</h2>
+    <h2>CROP</h2>
     <p>Turn a horizontal video into vertical shorts. Cuts are detected automatically and each
        segment gets an auto-framed 9:16 crop (faces prioritized). Adjust, then export.</p>
     <div id="drop"><b>Choose a video</b> or drop it here</div>
@@ -644,7 +644,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
 import * as MB from './vendor/mediabunny.min.mjs';
 
 // Where the "Desktop app" links point. Change this to your GitHub repo.
-const REPO_URL = 'https://github.com/JasBlack/crop-studio';
+const REPO_URL = 'https://github.com/JasBlack/crop';
 document.querySelectorAll('.repo-link').forEach(a => a.href = REPO_URL);
 
 const $ = id => document.getElementById(id);
@@ -1685,7 +1685,7 @@ $('exportBtn').onclick = async () => {
 };
 
 if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
-  loadMsg('This browser lacks WebCodecs, which Crop Studio needs. Use Chrome, Edge or Safari 17+, or the desktop app.', 0, true);
+  loadMsg('This browser lacks WebCodecs, which Crop needs. Use Chrome, Edge or Safari 17+, or the desktop app.', 0, true);
 }
 </script>
 <script>
