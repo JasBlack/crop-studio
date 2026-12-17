@@ -404,7 +404,7 @@ a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
 .jb-go{font:500 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#39ff88;color:#06140c;border:0;border-bottom:2px solid #1c9a55;border-radius:6px;padding:0 12px;cursor:pointer}
 .jb-go:disabled{opacity:.5;cursor:default}
 .jb-pop-note{font-size:9px;letter-spacing:.06em;color:var(--muted,#6f7074);text-transform:none}
-.jb-pop-note.ok{color:#39ff88}.jb-pop-note.err{color:#ff8a8a}
+.jb-pop-note.ok{color:#39ff88}.jb-pop-note.err{color:#ff8a8a}.jb-pop-note.ok>b{display:block;font-size:11px;margin-bottom:4px}.jb-okline{display:block;color:var(--text,#e9e9e6);margin-top:2px}.jb-got{display:block;margin:10px 0 2px;height:28px}
   /* the eye sits in a header key, like undo / redo; above the opening card (#loader, 50), under the lightbox (60) */
   header .jb-menu-wrap { margin-left: auto; position: relative; z-index: 55; }
   header button.jb-eye-btn { width: auto; height: auto; padding: 3px 8px; background: var(--key); border: 1px solid var(--keyline);
@@ -1738,8 +1738,13 @@ if (!('VideoEncoder' in window) || !('VideoDecoder' in window)) {
           const a = document.createElement('a'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'confirm you’re human';
           note.textContent = 'Nearly there: '; note.append(a, ' and you’re in.'); note.className = 'jb-pop-note ok'; mail.value = ''; go.disabled = false; return;
         }
-        note.textContent = 'You’re in. Thanks!'; note.className = 'jb-pop-note ok'; mail.value = '';
-        setTimeout(() => open(false), 2200);
+        note.textContent = ''; note.className = 'jb-pop-note ok'; mail.value = '';
+        // double opt-in: Kit has just emailed them; the menu stays open until they press Got it
+        const b = document.createElement('b'); b.textContent = 'Almost in.';
+        const line = document.createElement('span'); line.className = 'jb-okline'; line.textContent = 'I just sent you an email. Click “Yes, add me” to join the list.';
+        const got = document.createElement('button'); got.type = 'button'; got.className = 'jb-go jb-got'; got.textContent = 'Got it';
+        got.addEventListener('click', () => { open(false); btn.focus(); });
+        note.append(b, line, got);
       } else { note.textContent = j.error || 'That didn’t work. Please try again in a moment.'; note.className = 'jb-pop-note err'; }
     } catch { note.textContent = 'That didn’t work. Try again, or join at jas.black.'; note.className = 'jb-pop-note err'; }
     go.disabled = false;
